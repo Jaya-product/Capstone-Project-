@@ -226,6 +226,8 @@ A search-first interface: one search bar for asking, with the five modules one c
 | **Reviewer** | Ask questions, approve, edit or reject replies, approve weekly actions |
 | **Admin** | Everything a reviewer can, plus run a weekly pulse, re-check official sources, recover stuck questions and view the activity log |
 
+When `DEMO_LOGIN_ENABLED=true`, visitors without a session are signed in automatically as **Demo Reviewer** (reviewer role, `MCP_MODE` forced to `dryrun`). Admin-only controls (**Run this week**, **Check all pages now**, **Activity log**) appear locked as `"Admin only in this demo"`, and clicking **Demo Reviewer → Sign in as admin** opens a password-only prompt. Signing out of admin returns to **Demo Reviewer**.
+
 > _Screenshots: to be added (`Docs/screenshots/`)._
 
 ---
@@ -336,6 +338,7 @@ The frontend proxies `/api/*` to the backend via Next.js rewrites (`BACKEND_API_
 | `LLM_MODE` | `fake` (offline deterministic) or `real` (Groq) | `fake` |
 | `MCP_MODE` | `dryrun` or `live` (Google Docs & Gmail drafts) | `dryrun` |
 | `CANONICAL_REUSE_ENABLED` | Enable Tier 1 saved-answer reuse in RAG agent | `true` |
+| `DEMO_LOGIN_ENABLED` | Auto-sign-in visitors without a session as **Demo Reviewer** and force `MCP_MODE=dryrun` | `false` (`true` in `render.yaml`) |
 | `SEED_DEMO_DATA` | Idempotently seed 3 demo questions + `W11`/`W12` if DB empty | `false` (`true` in `render.yaml`) |
 | `CORS_ALLOWED_ORIGINS` | Comma-separated origins for direct API callers | `http://localhost:3000,http://127.0.0.1:3000` |
 | `AUTH_COOKIE_SECURE` | Set `Secure` flag on session cookie (`true` on HTTPS) | `false` |
@@ -501,10 +504,12 @@ The PII canary suite in [`tests/fixtures/pii_canaries.csv`](tests/fixtures/pii_c
 
 | Method & Path | Router | Purpose |
 |---|---|---|
-| `GET /health` | `main.py` | Liveness check (`status`, `version`, `llm_mode`, `mcp_mode`, `canonical_reuse_enabled`) |
+| `GET /health` | `main.py` | Liveness check (`status`, `version`, `llm_mode`, `mcp_mode`, `canonical_reuse_enabled`, `demo_login_enabled`) |
 | `POST /api/auth/login` | `auth.py` | Authenticate reviewer/admin; issue HS256 JWT + HttpOnly cookie |
+| `POST /api/auth/demo` | `auth.py` | Auto-sign-in as reviewer when `DEMO_LOGIN_ENABLED=true` (`404` when disabled) |
+| `POST /api/auth/admin-login` | `auth.py` | Authenticate admin using password only (for demo mode upgrade) |
 | `POST /api/auth/logout` | `auth.py` | Clear session cookie |
-| `GET /api/auth/me` | `auth.py` | Return authenticated username and role |
+| `GET /api/auth/me` | `auth.py` | Return authenticated username, role, and `demo_mode` flag |
 | `GET /api/queue` | `queue.py` | List investor questions and reply drafts |
 | `GET /api/queue/{item_id}` | `queue.py` | Fetch single queue item + draft version history |
 | `POST /api/queue/ingest` | `queue.py` | Submit investor question through Response Loop (rate-limited, PII-guarded) |

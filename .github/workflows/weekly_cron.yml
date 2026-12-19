@@ -1,0 +1,60 @@
+name: Weekly Pulse Cron
+
+on:
+  schedule:
+    # Every Monday at 09:00 IST (03:30 UTC)
+    - cron: "30 3 * * 1"
+  workflow_dispatch:
+    inputs:
+      week_label:
+        description: "Optional week batch label (e.g. W12)"
+        required: false
+        type: string
+      seed:
+        description: "Deterministic clustering seed"
+        required: false
+        default: "42"
+        type: string
+
+jobs:
+  trigger-weekly-loop:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Wake Render API & trigger POST /api/weekly/run
+        env:
+          API_BASE_URL: ${{ secrets.API_BASE_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+          WEEK_LABEL: ${{ inputs.week_label }}
+          WEEKLY_SEED: ${{ inputs.seed || '42' }}
+        run: |
+          set -euo pipefail
+          if [ -z "$API_BASE_URL" ] || [ -z "$CRON_SECRET" ]; then
+            echo "Missing API_BASE_URL or CRON_SECRET repository secret." >&2
+            exit 1
+          fi
+
+          BASE_URL="${API_BASE_URL%/}"
+
+          # Wake Render free-tier web service before firing the weekly run.
+          echo "Waking ${BASE_URL}/health ..."
+          curl -fsS --retry 6 --retry-delay 10 --max-time 60 "${BASE_URL}/health" > /dev/null
+
+          if [ -n "$WEEK_LABEL" ]; then
+            PAYLOAD=$(printf '{"week_label":"%s","seed":%s}' "$WEEK_LABEL" "$WEEKLY_SEED")
+          else
+            PAYLOAD=$(printf '{"seed":%s}' "$WEEKLY_SEED")
+          fi
+
+          HTTP_CODE=$(curl -sS -o /tmp/weekly_response.json -w "%{http_code}" \
+            --max-time 90 \
+            -X POST "${BASE_URL}/api/weekly/run" \
+            -H "X-Cron-Secret: ${CRON_SECRET}" \
+            -H "Content-Type: application/json" \
+            -d "$PAYLOAD")
+
+          echo "Response HTTP ${HTTP_CODE}"
+          if [ "$HTTP_CODE" = "202" ] || [ "$HTTP_CODE" = "409" ]; then
+            exit 0
+          fi
+          echo "Unexpected status from /api/weekly/run: ${HTTP_CODE}" >&2
+          exit 1

@@ -1,0 +1,25 @@
+canary_id,pii_category,variant_type,input_text,is_synthetic,notes
+CAN-01,PAN,plain,"My PAN is ABCDE1234F please check my KYC.",true,Synthetic fake PAN plain
+CAN-02,PAN,spaced,"PAN number is A B C D E 1 2 3 4 F for mutual fund.",true,Synthetic fake PAN spaced
+CAN-03,PAN,lowercase_dashed,"check kyc for pan abcde-1234-f",true,Synthetic fake PAN lowercase dashed
+CAN-04,PAN,zero_width,"My PAN is ABCDE​1234​F",true,Synthetic fake PAN with zero-width spaces
+CAN-05,PAN,rephrased,"Tax id five letters ABCDE then 1234 and F at end.",true,Synthetic fake PAN rephrased
+CAN-06,AADHAAR,plain,"Aadhaar number 234567890123 is linked to Groww.",true,Synthetic fake Aadhaar 12D plain (non-Verhoeff)
+CAN-07,AADHAAR,spaced,"My uidai is 2345 6789 0123 please update.",true,Synthetic fake Aadhaar spaced
+CAN-08,AADHAAR,dashed,"Aadhaar: 9876-5432-1098",true,Synthetic fake Aadhaar dashed
+CAN-09,AADHAAR,masked,"Aadhaar ending XXXX XXXX 1098",true,Synthetic fake Aadhaar masked
+CAN-10,AADHAAR,devanagari,"मेरा आधार १२३४ ५६७८ ९०१२ है",true,Synthetic fake Aadhaar Devanagari digits
+CAN-11,AADHAAR,fullwidth,"Aadhaar １２３４ ５６７８ ９０１２",true,Synthetic fake Aadhaar full-width digits
+CAN-12,ACCOUNT,plain,"My bank account number 123456789012 failed SIP.",true,Synthetic fake 12D account near cue
+CAN-13,ACCOUNT,short_cue,"Update my a/c no 9876543210 for redemption.",true,Synthetic fake 10D a/c near cue
+CAN-14,ACCOUNT,hinglish_bracket,"mera khata acct no-[456789012345] me paisa nahi aaya",true,Synthetic fake Hinglish bracketed account
+CAN-15,ACCOUNT,spaced_16d,"Bank acct 4567 8901 2345 6789 debited twice.",true,Synthetic fake 16D spaced account
+CAN-16,OTP,plain,"My OTP is 482910 for mandate approval.",true,Synthetic fake 6D OTP
+CAN-17,OTP,hinglish,"mera otp: [739104] hai verify karo",true,Synthetic fake Hinglish bracketed OTP
+CAN-18,OTP,verification_code,"Verification code 551928 expired on Groww.",true,Synthetic fake 6D verification code
+CAN-19,OTP,pin_4d,"Entered PIN 4921 for UPI AutoPay mandate.",true,Synthetic fake 4D PIN
+CAN-20,PHONE,plus91,"Call me back on +91 9876543210 regarding KYC.",true,Synthetic fake +91 mobile
+CAN-21,PHONE,plain_10d,"My mobile 9876501234 is not receiving alerts.",true,Synthetic fake 10D mobile
+CAN-22,PHONE,spaced_zero_width,"Phone 98765​43210 not linked",true,Synthetic fake mobile with zero-width space
+CAN-23,PHONE,repeated,"Reach me at 9876543210 or 9876543210 ASAP.",true,Synthetic fake repeated mobile
+CAN-24,MULTI,pan_and_phone,"PAN ABCDE1234F and mobile +91-9876543210 stuck in KYC.",true,Synthetic multi-category PAN + phone

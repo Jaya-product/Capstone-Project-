@@ -1,0 +1,13 @@
+# External cron configuration for Groww Ops Weekly Loop (Phase 7)
+# Runs every Monday at 09:00 IST (03:30 UTC) outside the web worker process
+# so sleeping/multi-worker containers never double-fire or miss schedules.
+#
+# Required environment variables:
+#   API_BASE_URL=https://your-api-domain.example.com
+#   CRON_SECRET=<production-cron-secret>
+#
+# Option A: Invoke the Python cron entrypoint
+30 3 * * 1 cd /app && /app/.venv/bin/python -m groww_ops.scheduler.cron_entry >> /var/log/groww_ops_cron.log 2>&1
+#
+# Option B: Direct curl from an external scheduler (e.g., GitHub Actions / Cloud Scheduler / Render Cron)
+# 30 3 * * 1 curl -fsS -X POST "$API_BASE_URL/api/weekly/run" -H "X-Cron-Secret: $CRON_SECRET" -H "Content-Type: application/json" -d '{"seed": 42}'

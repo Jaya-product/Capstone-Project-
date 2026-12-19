@@ -1,0 +1,44 @@
+# Private raw data and secrets (never commit)
+data_private/
+.env
+.env.*
+!.env.example
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Python caches & build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+
+# Generated evaluation/runtime outputs
+evals/reports/
+logs/
+
+# Frontend build & dependencies
+web/node_modules/
+web/.next/
+web/out/

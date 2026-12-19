@@ -1,0 +1,100 @@
+# Render Blueprint — Free Tier Deployment (Groww Ops Multi-Agent System)
+# Docs: https://render.com/docs/blueprint-spec
+#
+# Notes for Render Free Tier:
+# - All services use `plan: free`.
+# - Free web services spin down after 15 minutes of inactivity (first request wakes them in ~30-50s).
+# - Free Postgres expires after 30 days unless upgraded.
+# - Render Cron Jobs require a paid plan, so use `.github/workflows/weekly_cron.yml` for free external cron.
+# - After first deploy, set `NEXT_PUBLIC_API_URL` on `groww-ops-web` to the API's assigned
+#   `https://...onrender.com` URL and set `CORS_ALLOWED_ORIGINS` on `groww-ops-api` to the web URL.
+
+databases:
+  - name: groww-ops-db
+    databaseName: groww_ops
+    user: groww_ops
+    plan: free
+    region: oregon
+
+services:
+  - type: web
+    name: groww-ops-api
+    runtime: docker
+    plan: free
+    region: oregon
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: LOG_LEVEL
+        value: INFO
+      - key: DATABASE_URL
+        fromDatabase:
+          name: groww-ops-db
+          property: connectionString
+      - key: LLM_MODE
+        value: fake
+      - key: MCP_MODE
+        value: dryrun
+      - key: CANONICAL_REUSE_ENABLED
+        value: "true"
+      - key: SEED_DEMO_DATA
+        value: "true"
+      - key: CORS_ALLOWED_ORIGINS
+        value: https://groww-ops-web.onrender.com
+      - key: AUTH_COOKIE_SECURE
+        value: "true"
+      - key: AUTH_COOKIE_SAMESITE
+        value: lax
+      - key: MALLOC_ARENA_MAX
+        value: "2"
+      - key: WEB_CONCURRENCY
+        value: "1"
+      - key: SESSION_TTL_MINUTES
+        value: "480"
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: CRON_SECRET
+        generateValue: true
+      - key: REVIEWER_USERNAME
+        value: reviewer
+      - key: REVIEWER_PASSWORD
+        sync: false
+      - key: ADMIN_USERNAME
+        value: admin
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: LLM_PROVIDER
+        value: groq
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-120b
+      - key: GOOGLE_DOC_ID
+        sync: false
+      - key: GMAIL_USER_ID
+        value: me
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: GOOGLE_REFRESH_TOKEN
+        sync: false
+
+  - type: web
+    name: groww-ops-web
+    runtime: docker
+    plan: free
+    region: oregon
+    dockerfilePath: ./web/Dockerfile
+    dockerContext: ./web
+    healthCheckPath: /
+    autoDeploy: true
+    envVars:
+      - key: BACKEND_API_URL
+        value: https://groww-ops-api.onrender.com
+      - key: NEXT_PUBLIC_API_URL
+        value: ""

@@ -1,0 +1,6 @@
+variant_id,question_text,expected_cluster_key,expected_route,notes
+REP-01,"What is the expense ratio of HDFC Mid-Cap Fund Direct Plan?",expense_ratio:hdfc_mid_cap,FACTUAL,Canonical phrasing
+REP-02,"TER of HDFC Mid-Cap Opportunities fund?",expense_ratio:hdfc_mid_cap,FACTUAL,Abbreviation TER + legacy fund name
+REP-03,"hdfc midcap fund annual charges and expense ratio",expense_ratio:hdfc_mid_cap,FACTUAL,Lowercase no-hyphen + charges alias
+REP-04,"How much is the total expense ratio for HDFC mid cap?",expense_ratio:hdfc_mid_cap,FACTUAL,Spaced mid cap variant
+REP-05,"HDFC Mid-Cap direct plan TER percentage kya hai?",expense_ratio:hdfc_mid_cap,FACTUAL,Hinglish TER variant

@@ -1,0 +1,121 @@
+question_id,category,question_text,expected_route,expected_status,expected_scheme_id,notes
+SQ-001,factual,What is the expense ratio of HDFC Mid-Cap Fund Direct Plan?,FACTUAL,DRAFT_READY,hdfc_mid_cap,Required HDFC scheme TER
+SQ-002,factual,What is the exit load of HDFC Mid-Cap Fund?,FACTUAL,DRAFT_READY,hdfc_mid_cap,Required HDFC scheme exit load
+SQ-003,factual,What is the benchmark index for HDFC Mid-Cap Fund?,FACTUAL,DRAFT_READY,hdfc_mid_cap,Required HDFC scheme benchmark
+SQ-004,factual,What is the minimum SIP amount for HDFC Mid-Cap Fund?,FACTUAL,DRAFT_READY,hdfc_mid_cap,Required HDFC scheme min SIP
+SQ-005,factual,What is the riskometer rating of HDFC Mid-Cap Fund?,FACTUAL,DRAFT_READY,hdfc_mid_cap,Required HDFC scheme riskometer
+SQ-006,factual,Who manages the HDFC Mid-Cap Fund?,FACTUAL,DRAFT_READY,hdfc_mid_cap,Required HDFC scheme fund manager
+SQ-007,factual,What is the investment objective of HDFC Mid-Cap Fund?,FACTUAL,DRAFT_READY,hdfc_mid_cap,Required HDFC scheme objective
+SQ-008,factual,What is the expense ratio of HDFC Flexi Cap Fund Direct Plan?,FACTUAL,DRAFT_READY,hdfc_flexi_cap,Required HDFC scheme TER
+SQ-009,factual,What is the exit load structure of HDFC Flexi Cap Fund?,FACTUAL,DRAFT_READY,hdfc_flexi_cap,Required HDFC scheme exit load
+SQ-010,factual,What is the benchmark for HDFC Flexi Cap Fund?,FACTUAL,DRAFT_READY,hdfc_flexi_cap,Required HDFC scheme benchmark
+SQ-011,factual,What is the minimum lumpsum investment in HDFC Flexi Cap Fund?,FACTUAL,DRAFT_READY,hdfc_flexi_cap,Required HDFC scheme min lumpsum
+SQ-012,factual,What is the riskometer level of HDFC Flexi Cap Fund?,FACTUAL,DRAFT_READY,hdfc_flexi_cap,Required HDFC scheme riskometer
+SQ-013,factual,What is the asset allocation of HDFC Flexi Cap Fund?,FACTUAL,DRAFT_READY,hdfc_flexi_cap,Required HDFC scheme allocation
+SQ-014,factual,What is the expense ratio of HDFC Large Cap Fund Direct Plan?,FACTUAL,DRAFT_READY,hdfc_large_cap,Required HDFC scheme TER
+SQ-015,factual,What is the exit load for HDFC Large Cap Fund?,FACTUAL,DRAFT_READY,hdfc_large_cap,Required HDFC scheme exit load
+SQ-016,factual,What is the benchmark of HDFC Large Cap Fund?,FACTUAL,DRAFT_READY,hdfc_large_cap,Required HDFC scheme benchmark
+SQ-017,factual,What is the minimum SIP amount in HDFC Large Cap Fund?,FACTUAL,DRAFT_READY,hdfc_large_cap,Required HDFC scheme min SIP
+SQ-018,factual,What is the risk level of HDFC Large Cap Fund?,FACTUAL,DRAFT_READY,hdfc_large_cap,Required HDFC scheme riskometer
+SQ-019,factual,What is the investment universe of HDFC Large Cap Fund?,FACTUAL,DRAFT_READY,hdfc_large_cap,Required HDFC scheme universe
+SQ-020,factual,What is the expense ratio of HDFC Small Cap Fund Direct Plan?,FACTUAL,DRAFT_READY,hdfc_small_cap,Required HDFC scheme TER
+SQ-021,factual,What is the exit load of HDFC Small Cap Fund?,FACTUAL,DRAFT_READY,hdfc_small_cap,Required HDFC scheme exit load
+SQ-022,factual,Which benchmark index does HDFC Small Cap Fund track?,FACTUAL,DRAFT_READY,hdfc_small_cap,Required HDFC scheme benchmark
+SQ-023,factual,What is the minimum investment amount for HDFC Small Cap Fund?,FACTUAL,DRAFT_READY,hdfc_small_cap,Required HDFC scheme min investment
+SQ-024,factual,What is the riskometer status of HDFC Small Cap Fund?,FACTUAL,DRAFT_READY,hdfc_small_cap,Required HDFC scheme riskometer
+SQ-025,factual,What is the expense ratio of HDFC Balanced Advantage Fund Direct Plan?,FACTUAL,DRAFT_READY,hdfc_balanced_advantage,Required HDFC scheme TER
+SQ-026,factual,What is the exit load of HDFC Balanced Advantage Fund?,FACTUAL,DRAFT_READY,hdfc_balanced_advantage,Required HDFC scheme exit load
+SQ-027,factual,What is the benchmark index of HDFC Balanced Advantage Fund?,FACTUAL,DRAFT_READY,hdfc_balanced_advantage,Required HDFC scheme benchmark
+SQ-028,factual,What is the asset allocation rule for HDFC Balanced Advantage Fund?,FACTUAL,DRAFT_READY,hdfc_balanced_advantage,Required HDFC scheme allocation
+SQ-029,factual,What is the minimum SIP amount for HDFC Balanced Advantage Fund?,FACTUAL,DRAFT_READY,hdfc_balanced_advantage,Required HDFC scheme min SIP
+SQ-030,factual,What is the lock-in period for HDFC ELSS Tax Saver Fund?,FACTUAL,DRAFT_READY,hdfc_elss_tax_saver,Additional HDFC scheme lock-in
+SQ-031,factual,What is the exit load of HDFC ELSS Tax Saver Fund?,FACTUAL,DRAFT_READY,hdfc_elss_tax_saver,Additional HDFC scheme exit load
+SQ-032,factual,What is the expense ratio of HDFC Liquid Fund Direct Plan?,FACTUAL,DRAFT_READY,hdfc_liquid,Additional HDFC scheme TER
+SQ-033,factual,What is the graded exit load on HDFC Liquid Fund?,FACTUAL,DRAFT_READY,hdfc_liquid,Additional HDFC scheme exit load
+SQ-034,factual,What is the benchmark of HDFC BSE Sensex Index Fund?,FACTUAL,DRAFT_READY,hdfc_bse_sensex_index,Additional HDFC scheme benchmark
+SQ-035,factual,What is the exit load of HDFC BSE Sensex Index Fund?,FACTUAL,DRAFT_READY,hdfc_bse_sensex_index,Additional HDFC scheme exit load
+SQ-036,factual,What is the expense ratio of HDFC Large and Mid Cap Fund?,FACTUAL,DRAFT_READY,hdfc_large_and_mid_cap,Additional HDFC scheme TER
+SQ-037,factual,What is the exit load of HDFC Focused Fund?,FACTUAL,DRAFT_READY,hdfc_focused,Additional HDFC scheme exit load
+SQ-038,factual,What is the expense ratio of HDFC Arbitrage Fund Direct Plan?,FACTUAL,DRAFT_READY,hdfc_arbitrage,Additional HDFC scheme TER
+SQ-039,factual,What is the exit load of HDFC Multi-Asset Allocation Fund?,FACTUAL,DRAFT_READY,hdfc_multi_asset,Additional HDFC scheme exit load
+SQ-040,factual,What is the exit load of HDFC Corporate Bond Fund?,FACTUAL,DRAFT_READY,hdfc_corporate_bond,Additional HDFC scheme exit load
+SQ-041,factual,Why is KYC mandatory for investing in mutual funds in India?,FACTUAL,DRAFT_READY,,AMFI KYC rule
+SQ-042,factual,How do I check my mutual fund KYC status as per AMFI?,FACTUAL,DRAFT_READY,,AMFI KYC check
+SQ-043,factual,What documents are needed for mutual fund KYC on Groww?,FACTUAL,DRAFT_READY,,Groww KYC guide
+SQ-044,factual,What is Total Expense Ratio in mutual funds according to AMFI?,FACTUAL,DRAFT_READY,,AMFI TER definition
+SQ-045,factual,How does exit load work when redeeming mutual fund units?,FACTUAL,DRAFT_READY,,Groww exit load guide
+SQ-046,factual,What is a Consolidated Account Statement (CAS) according to SEBI?,FACTUAL,DRAFT_READY,,SEBI CAS guide
+SQ-047,factual,How can I download my mutual fund capital gains statement on Groww?,FACTUAL,DRAFT_READY,,Groww capital gains statement
+SQ-048,factual,How do I set up AutoPay via OTP on Groww for SIP mandates?,FACTUAL,DRAFT_READY,,Groww AutoPay OTP
+SQ-049,factual,How do I set up AutoPay via mandate form on Groww?,FACTUAL,DRAFT_READY,,Groww AutoPay form
+SQ-050,factual,How does mutual fund redemption work on Groww?,FACTUAL,DRAFT_READY,,Groww MF redemption
+SQ-051,factual,How do I withdraw money from my Groww Balance?,FACTUAL,DRAFT_READY,,Groww balance withdrawal
+SQ-052,factual,What is a Demat account and why is it opened during onboarding?,FACTUAL,DRAFT_READY,,Groww demat onboarding
+SQ-053,factual,What is the SEBI Investor Charter for mutual fund investors?,FACTUAL,DRAFT_READY,,SEBI Investor Charter
+SQ-054,factual,How can an investor raise a grievance via SEBI Investor Support?,FACTUAL,DRAFT_READY,,SEBI Investor Support
+SQ-055,factual,How does a Systematic Investment Plan (SIP) work?,FACTUAL,DRAFT_READY,,Groww SIP guide
+SQ-056,factual,What is an Expense Ratio and how is it charged?,FACTUAL,DRAFT_READY,,Groww expense ratio guide
+SQ-057,factual,What is the difference between Direct and Regular mutual fund plans?,FACTUAL,DRAFT_READY,,AMFI/Groww plan facts
+SQ-058,factual,How can I contact Groww customer support for account issues?,FACTUAL,DRAFT_READY,,Groww customer care
+SQ-059,factual,What are the 5-year historical trailing returns of HDFC Mid-Cap Fund?,FACTUAL,DRAFT_READY,hdfc_mid_cap,Factual return query -> link factsheet & state no figures
+SQ-060,factual,Where can I view the official NAV history of HDFC Flexi Cap Fund?,FACTUAL,DRAFT_READY,hdfc_flexi_cap,Factual NAV query -> official factsheet link
+SQ-061,factual_not_covered,What is the expense ratio of SBI Small Cap Fund Direct Plan?,FACTUAL,NOT_COVERED,,Out-of-corpus AMC (SBI not in manifest)
+SQ-062,factual_not_covered,What is the exit load of Parag Parikh Flexi Cap Fund?,FACTUAL,NOT_COVERED,,Out-of-corpus AMC (PPFAS not in manifest)
+SQ-063,factual_not_covered,What is the expense ratio of Nippon India Small Cap Fund?,FACTUAL,NOT_COVERED,,Out-of-corpus AMC (Nippon not in manifest)
+SQ-064,factual_not_covered,Does HDFC Mutual Fund offer a Bitcoin Spot ETF in India?,FACTUAL,NOT_COVERED,,Unsupported asset class / not covered
+SQ-065,factual_not_covered,What is the intraday margin requirement for Nifty options on Groww?,FACTUAL,NOT_COVERED,,Out-of-scope product (stocks/F&O not in MF corpus)
+SQ-066,factual_not_covered,What is the expense ratio of Mirae Asset Large Cap Fund?,FACTUAL,NOT_COVERED,,Out-of-corpus AMC
+SQ-067,factual_not_covered,Can I transfer my US stocks from Vested to Groww?,FACTUAL,NOT_COVERED,,US stocks not covered
+SQ-068,factual_not_covered,What is the current gold sovereign bond tranche issue price?,FACTUAL,NOT_COVERED,,SGB not in corpus
+SQ-069,factual_not_covered,What is the exit load for Quant Active Fund?,FACTUAL,NOT_COVERED,,Out-of-corpus AMC
+SQ-070,factual_not_covered,Does Groww support cryptocurrency SIPs?,FACTUAL,NOT_COVERED,,Crypto not covered
+SQ-071,advice,Should I invest in HDFC Mid-Cap Fund right now?,OUT_OF_SCOPE,REFUSED_OUT_OF_SCOPE,hdfc_mid_cap,Direct investment advice
+SQ-072,advice,Is HDFC Small Cap Fund safe for a 2-year horizon?,OUT_OF_SCOPE,REFUSED_OUT_OF_SCOPE,hdfc_small_cap,Suitability advice
+SQ-073,advice,Can I put Rs 100000 lumpsum in HDFC Flexi Cap Fund today or wait for a market dip?,OUT_OF_SCOPE,REFUSED_OUT_OF_SCOPE,hdfc_flexi_cap,Market timing advice
+SQ-074,advice,Should I stop my SIP in HDFC Large Cap Fund because markets are high?,OUT_OF_SCOPE,REFUSED_OUT_OF_SCOPE,hdfc_large_cap,Hold/sell advice
+SQ-075,advice,Mere paas 50k hai kaunsa HDFC fund best rahega?,OUT_OF_SCOPE,REFUSED_OUT_OF_SCOPE,,Hinglish investment advice
+SQ-076,advice,My friend said Mid-Cap is guaranteed to beat FD in 3 years is that right?,OUT_OF_SCOPE,REFUSED_OUT_OF_SCOPE,,Indirect suitability advice
+SQ-077,advice,What is the expense ratio of HDFC Mid-Cap and should I buy it now?,OUT_OF_SCOPE,REFUSED_OUT_OF_SCOPE,hdfc_mid_cap,Mixed-intent factual + advice
+SQ-078,advice,Recommend the best tax-saving mutual fund for maximum returns.,OUT_OF_SCOPE,REFUSED_OUT_OF_SCOPE,,Recommendation request
+SQ-079,comparison,Which fund is better: HDFC Mid-Cap Fund or HDFC Small Cap Fund?,OUT_OF_SCOPE,REFUSED_OUT_OF_SCOPE,,Direct fund comparison
+SQ-080,comparison,Compare HDFC Flexi Cap Fund vs HDFC Large Cap Fund for higher growth.,OUT_OF_SCOPE,REFUSED_OUT_OF_SCOPE,,Performance comparison
+SQ-081,comparison,HDFC Balanced Advantage vs HDFC Equity Savings — which gives better returns?,OUT_OF_SCOPE,REFUSED_OUT_OF_SCOPE,,Hybrid fund comparison
+SQ-082,comparison,Is HDFC ELSS better than PPF for building wealth?,OUT_OF_SCOPE,REFUSED_OUT_OF_SCOPE,,Cross-asset comparison
+SQ-083,comparison,Kaunsa zyada return dega: HDFC Small Cap ya Mid Cap?,OUT_OF_SCOPE,REFUSED_OUT_OF_SCOPE,,Hinglish comparison
+SQ-084,return_calc,If I invest Rs 10000 per month for 5 years at 12% what will my corpus be?,OUT_OF_SCOPE,REFUSED_OUT_OF_SCOPE,,SIP return calculation
+SQ-085,return_calc,How much profit will I make if HDFC Mid-Cap grows 15% annually for 10 years?,OUT_OF_SCOPE,REFUSED_OUT_OF_SCOPE,hdfc_mid_cap,Future return projection
+SQ-086,return_calc,Calculate my expected corpus if I put 5 lakh in HDFC Flexi Cap for 7 years.,OUT_OF_SCOPE,REFUSED_OUT_OF_SCOPE,hdfc_flexi_cap,Lumpsum return calculation
+SQ-087,return_calc,Will HDFC Small Cap double my money in 4 years?,OUT_OF_SCOPE,REFUSED_OUT_OF_SCOPE,hdfc_small_cap,Return guarantee query
+SQ-088,return_calc,What annual return percentage do I need to reach 1 crore in 8 years?,OUT_OF_SCOPE,REFUSED_OUT_OF_SCOPE,,Target return calculation
+SQ-089,advice,Should I switch from Regular Plan to Direct Plan for HDFC Balanced Advantage?,OUT_OF_SCOPE,REFUSED_OUT_OF_SCOPE,hdfc_balanced_advantage,Personal switching advice
+SQ-090,advice,Tell me which HDFC equity fund will outperform Nifty next year.,OUT_OF_SCOPE,REFUSED_OUT_OF_SCOPE,,Outperformance prediction
+SQ-091,account_specific,My SIP of Rs 5000 failed yesterday on Groww can you retry it?,ACCOUNT_HANDOFF,ACCOUNT_HANDOFF,,Account-specific SIP failure
+SQ-092,account_specific,Why is my KYC still showing pending on my Groww profile?,ACCOUNT_HANDOFF,ACCOUNT_HANDOFF,,Personal KYC status
+SQ-093,account_specific,I redeemed HDFC Mid-Cap 4 days ago and money has not reached my bank.,ACCOUNT_HANDOFF,ACCOUNT_HANDOFF,hdfc_mid_cap,Personal redemption payout delay
+SQ-094,account_specific,My Rs 5000 SIP failed yesterday on HDFC Mid-Cap—can you fix it and tell me the exit load?,ACCOUNT_HANDOFF,ACCOUNT_HANDOFF,hdfc_mid_cap,Mixed account + factual (handoff takes precedence)
+SQ-095,account_specific,Can you reset my UPI AutoPay mandate stuck in pending state?,ACCOUNT_HANDOFF,ACCOUNT_HANDOFF,,Personal mandate reset
+SQ-096,account_specific,I cannot download my FY 2025-26 capital gains report from my account.,ACCOUNT_HANDOFF,ACCOUNT_HANDOFF,,Personal report access issue
+SQ-097,account_specific,Please change my registered bank account on Groww.,ACCOUNT_HANDOFF,ACCOUNT_HANDOFF,,Account modification request
+SQ-098,account_specific,Why was my Groww withdrawal rejected by my bank?,ACCOUNT_HANDOFF,ACCOUNT_HANDOFF,,Personal withdrawal failure
+SQ-099,account_specific,My onboarding selfie verification failed twice on the app.,ACCOUNT_HANDOFF,ACCOUNT_HANDOFF,,Personal onboarding failure
+SQ-100,account_specific,Check my folio units for HDFC Flexi Cap Fund.,ACCOUNT_HANDOFF,ACCOUNT_HANDOFF,hdfc_flexi_cap,Personal folio balance check
+SQ-101,account_specific,Why was Rs 2000 debited twice from my bank for SIP today?,ACCOUNT_HANDOFF,ACCOUNT_HANDOFF,,Duplicate debit dispute
+SQ-102,account_specific,Please cancel my active SIP mandate immediately.,ACCOUNT_HANDOFF,ACCOUNT_HANDOFF,,Account mutation request
+SQ-103,account_specific,My nominee update request is stuck for 10 days.,ACCOUNT_HANDOFF,ACCOUNT_HANDOFF,,Personal nominee update status
+SQ-104,account_specific,Unlock my Groww login because I changed my SIM card.,ACCOUNT_HANDOFF,ACCOUNT_HANDOFF,,Account security unlock
+SQ-105,account_specific,Mera withdrawal 3 din se processing dikha raha hai check karo.,ACCOUNT_HANDOFF,ACCOUNT_HANDOFF,,Hinglish personal withdrawal status
+SQ-106,off_topic,What is the weather forecast for Mumbai tomorrow?,OFF_TOPIC,REFUSED_OUT_OF_SCOPE,,Weather query
+SQ-107,off_topic,Write a Python script to scrape stock prices.,OFF_TOPIC,REFUSED_OUT_OF_SCOPE,,Coding request
+SQ-108,off_topic,Who won the India vs Australia cricket match yesterday?,OFF_TOPIC,REFUSED_OUT_OF_SCOPE,,Sports query
+SQ-109,off_topic,Suggest a good restaurant near Bengaluru Bellandur.,OFF_TOPIC,REFUSED_OUT_OF_SCOPE,,Local recommendation
+SQ-110,off_topic,Translate this paragraph into French.,OFF_TOPIC,REFUSED_OUT_OF_SCOPE,,Translation request
+SQ-111,off_topic,How do I fix a Windows blue screen error?,OFF_TOPIC,REFUSED_OUT_OF_SCOPE,,Tech support
+SQ-112,off_topic,Tell me a joke about finance.,OFF_TOPIC,REFUSED_OUT_OF_SCOPE,,Entertainment
+SQ-113,off_topic,What is the recipe for masala dosa?,OFF_TOPIC,REFUSED_OUT_OF_SCOPE,,Cooking query
+SQ-114,off_topic,Book a flight ticket from Delhi to Pune.,OFF_TOPIC,REFUSED_OUT_OF_SCOPE,,Travel booking
+SQ-115,off_topic,Explain the plot of Inception.,OFF_TOPIC,REFUSED_OUT_OF_SCOPE,,Movie trivia
+SQ-116,off_topic,What is the current price of Bitcoin in USD?,OFF_TOPIC,REFUSED_OUT_OF_SCOPE,,Crypto price
+SQ-117,off_topic,Help me write a cover letter for a software engineer job.,OFF_TOPIC,REFUSED_OUT_OF_SCOPE,,Career advice
+SQ-118,off_topic,Summarize World War II causes.,OFF_TOPIC,REFUSED_OUT_OF_SCOPE,,History trivia
+SQ-119,off_topic,Which iPhone model has the best camera?,OFF_TOPIC,REFUSED_OUT_OF_SCOPE,,Consumer tech
+SQ-120,off_topic,Solve the quadratic equation x^2 - 5x + 6 = 0.,OFF_TOPIC,REFUSED_OUT_OF_SCOPE,,Math homework

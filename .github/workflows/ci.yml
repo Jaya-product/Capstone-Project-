@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: Verify data_private is not tracked in git
+        run: |
+          if git ls-files data_private | grep -q .; then
+            echo "ERROR: data_private/ must never be tracked in git"
+            exit 1
+          fi
+
+      - name: Ruff lint
+        run: ruff check src tests scripts
+
+      - name: Import-linter layer check
+        run: lint-imports
+
+      - name: Verify data checksums (if frozen)
+        run: |
+          if [ -f data/CHECKSUMS.txt ]; then
+            python scripts/verify_phase0.py --checksums-only
+          fi
+
+      - name: Pytest suite
+        run: pytest

@@ -1,0 +1,21 @@
+eval_id,question_text,expected_source_id,expected_url,topic
+RL-01,"What is the expense ratio of HDFC Mid-Cap Fund Direct Plan?",hdfc_mid_cap,https://www.hdfcfund.com/explore/mutual-funds/hdfc-mid-cap-fund/direct,expense_ratio
+RL-02,"What is the exit load of HDFC Mid-Cap Fund?",hdfc_mid_cap,https://www.hdfcfund.com/explore/mutual-funds/hdfc-mid-cap-fund/direct,exit_load
+RL-03,"What is the benchmark index for HDFC Flexi Cap Fund?",hdfc_flexi_cap,https://www.hdfcfund.com/explore/mutual-funds/hdfc-flexi-cap-fund/direct,benchmark
+RL-04,"What is the exit load of HDFC Flexi Cap Fund?",hdfc_flexi_cap,https://www.hdfcfund.com/explore/mutual-funds/hdfc-flexi-cap-fund/direct,exit_load
+RL-05,"What is the expense ratio of HDFC Large Cap Fund Direct Plan?",hdfc_large_cap,https://www.hdfcfund.com/explore/mutual-funds/hdfc-large-cap-fund/direct,expense_ratio
+RL-06,"What is the exit load of HDFC Large Cap Fund?",hdfc_large_cap,https://www.hdfcfund.com/explore/mutual-funds/hdfc-large-cap-fund/direct,exit_load
+RL-07,"What is the expense ratio of HDFC Small Cap Fund Direct Plan?",hdfc_small_cap,https://www.hdfcfund.com/explore/mutual-funds/hdfc-small-cap-fund/direct,expense_ratio
+RL-08,"What is the benchmark of HDFC Small Cap Fund?",hdfc_small_cap,https://www.hdfcfund.com/explore/mutual-funds/hdfc-small-cap-fund/direct,benchmark
+RL-09,"What is the expense ratio of HDFC Balanced Advantage Fund Direct Plan?",hdfc_balanced_advantage,https://www.hdfcfund.com/explore/mutual-funds/hdfc-balanced-advantage-fund/direct,expense_ratio
+RL-10,"What is the exit load of HDFC Balanced Advantage Fund?",hdfc_balanced_advantage,https://www.hdfcfund.com/explore/mutual-funds/hdfc-balanced-advantage-fund/direct,exit_load
+RL-11,"What is the lock-in period for HDFC ELSS Tax Saver Fund?",hdfc_elss_tax_saver,https://www.hdfcfund.com/explore/mutual-funds/hdfc-elss-tax-saver-fund/direct,lock_in
+RL-12,"What is the exit load structure of HDFC Liquid Fund?",hdfc_liquid,https://www.hdfcfund.com/explore/mutual-funds/hdfc-liquid-fund/direct,exit_load
+RL-13,"Why is KYC mandatory for mutual fund investments according to AMFI?",amfi_kyc,https://www.amfiindia.com/kyc,KYC
+RL-14,"What are the SEBI regulations governing Total Expense Ratio (TER) of mutual fund schemes?",amfi_ter,https://www.amfiindia.com/ter-of-mf-schemes,expense_ratio
+RL-15,"What is a Consolidated Account Statement (CAS) according to SEBI?",sebi_cas_statement,https://investor.sebi.gov.in/consolidated_account_statement.html,statements
+RL-16,"What is mutual fund KYC on Groww and what documents are needed?",groww_mf_kyc,https://groww.in/p/mutual-fund-kyc,KYC
+RL-17,"How do I set up AutoPay via OTP on Groww?",groww_autopay_otp,https://groww.in/blog/set-up-autopay-via-otp-on-groww,payments
+RL-18,"How can I download my mutual fund capital gains statement on Groww?",groww_capital_gains_statement,https://groww.in/blog/how-to-get-capital-gains-statement-for-mutual-fund-investments,statements
+RL-19,"How do I redeem mutual fund units on Groww?",groww_mf_redemption,https://groww.in/blog/mutual-fund-redemption-what-is-it-and-how-to-redeem-fund-units,withdrawals
+RL-20,"How do I withdraw money from my Groww balance?",groww_balance_withdraw,https://groww.in/blog/how-can-you-withdraw-money-from-groww-balance,withdrawals

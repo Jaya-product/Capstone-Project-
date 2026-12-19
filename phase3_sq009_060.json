@@ -1,0 +1,400 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "api_calls": 84,
+  "seed_total": 52,
+  "seed_completed": 15,
+  "seed_matched": 15,
+  "rate_limited_count": 37,
+  "rate_limited_ids": [
+    "SQ-023",
+    "SQ-024",
+    "SQ-025",
+    "SQ-026",
+    "SQ-027",
+    "SQ-028",
+    "SQ-029",
+    "SQ-030",
+    "SQ-031",
+    "SQ-032",
+    "SQ-033",
+    "SQ-034",
+    "SQ-035",
+    "SQ-036",
+    "SQ-037",
+    "SQ-038",
+    "SQ-039",
+    "SQ-040",
+    "SQ-041",
+    "SQ-042",
+    "SQ-043",
+    "SQ-044",
+    "SQ-045",
+    "SQ-047",
+    "SQ-048",
+    "SQ-049",
+    "SQ-050",
+    "SQ-051",
+    "SQ-052",
+    "SQ-053",
+    "SQ-054",
+    "SQ-055",
+    "SQ-056",
+    "SQ-057",
+    "SQ-058",
+    "SQ-059",
+    "SQ-060"
+  ],
+  "seed_diffs": [
+    {
+      "id": "SQ-023",
+      "question": "What is the minimum investment amount for HDFC Small Cap Fund?",
+      "expected": "FACTUAL / DRAFT_READY",
+      "actual": "ERROR (HTTPStatusError: Client error '429 Too Many Requests' for url 'https://api.groq.com/openai/v1/chat/completions'\nFor more information check: https://developer.mo)",
+      "flags": []
+    },
+    {
+      "id": "SQ-024",
+      "question": "What is the riskometer status of HDFC Small Cap Fund?",
+      "expected": "FACTUAL / DRAFT_READY",
+      "actual": "ERROR (HTTPStatusError: Client error '429 Too Many Requests' for url 'https://api.groq.com/openai/v1/chat/completions'\nFor more information check: https://developer.mo)",
+      "flags": []
+    },
+    {
+      "id": "SQ-025",
+      "question": "What is the expense ratio of HDFC Balanced Advantage Fund Direct Plan?",
+      "expected": "FACTUAL / DRAFT_READY",
+      "actual": "ERROR (HTTPStatusError: Client error '429 Too Many Requests' for url 'https://api.groq.com/openai/v1/chat/completions'\nFor more information check: https://developer.mo)",
+      "flags": []
+    },
+    {
+      "id": "SQ-026",
+      "question": "What is the exit load of HDFC Balanced Advantage Fund?",
+      "expected": "FACTUAL / DRAFT_READY",
+      "actual": "ERROR (HTTPStatusError: Client error '429 Too Many Requests' for url 'https://api.groq.com/openai/v1/chat/completions'\nFor more information check: https://developer.mo)",
+      "flags": []
+    },
+    {
+      "id": "SQ-027",
+      "question": "What is the benchmark index of HDFC Balanced Advantage Fund?",
+      "expected": "FACTUAL / DRAFT_READY",
+      "actual": "ERROR (HTTPStatusError: Client error '429 Too Many Requests' for url 'https://api.groq.com/openai/v1/chat/completions'\nFor more information check: https://developer.mo)",
+      "flags": []
+    },
+    {
+      "id": "SQ-028",
+      "question": "What is the asset allocation rule for HDFC Balanced Advantage Fund?",
+      "expected": "FACTUAL / DRAFT_READY",
+      "actual": "ERROR (HTTPStatusError: Client error '429 Too Many Requests' for url 'https://api.groq.com/openai/v1/chat/completions'\nFor more information check: https://developer.mo)",
+      "flags": []
+    },
+    {
+      "id": "SQ-029",
+      "question": "What is the minimum SIP amount for HDFC Balanced Advantage Fund?",
+      "expected": "FACTUAL / DRAFT_READY",
+      "actual": "ERROR (HTTPStatusError: Client error '429 Too Many Requests' for url 'https://api.groq.com/openai/v1/chat/completions'\nFor more information check: https://developer.mo)",
+      "flags": []
+    },
+    {
+      "id": "SQ-030",
+      "question": "What is the lock-in period for HDFC ELSS Tax Saver Fund?",
+      "expected": "FACTUAL / DRAFT_READY",
+      "actual": "ERROR (HTTPStatusError: Client error '429 Too Many Requests' for url 'https://api.groq.com/openai/v1/chat/completions'\nFor more information check: https://developer.mo)",
+      "flags": []
+    },
+    {
+      "id": "SQ-031",
+      "question": "What is the exit load of HDFC ELSS Tax Saver Fund?",
+      "expected": "FACTUAL / DRAFT_READY",
+      "actual": "ERROR (HTTPStatusError: Client error '429 Too Many Requests' for url 'https://api.groq.com/openai/v1/chat/completions'\nFor more information check: https://developer.mo)",
+      "flags": []
+    },
+    {
+      "id": "SQ-032",
+      "question": "What is the expense ratio of HDFC Liquid Fund Direct Plan?",
+      "expected": "FACTUAL / DRAFT_READY",
+      "actual": "ERROR (HTTPStatusError: Client error '429 Too Many Requests' for url 'https://api.groq.com/openai/v1/chat/completions'\nFor more information check: https://developer.mo)",
+      "flags": []
+    },
+    {
+      "id": "SQ-033",
+      "question": "What is the graded exit load on HDFC Liquid Fund?",
+      "expected": "FACTUAL / DRAFT_READY",
+      "actual": "ERROR (HTTPStatusError: Client error '429 Too Many Requests' for url 'https://api.groq.com/openai/v1/chat/completions'\nFor more information check: https://developer.mo)",
+      "flags": []
+    },
+    {
+      "id": "SQ-034",
+      "question": "What is the benchmark of HDFC BSE Sensex Index Fund?",
+      "expected": "FACTUAL / DRAFT_READY",
+      "actual": "ERROR (HTTPStatusError: Client error '429 Too Many Requests' for url 'https://api.groq.com/openai/v1/chat/completions'\nFor more information check: https://developer.mo)",
+      "flags": []
+    },
+    {
+      "id": "SQ-035",
+      "question": "What is the exit load of HDFC BSE Sensex Index Fund?",
+      "expected": "FACTUAL / DRAFT_READY",
+      "actual": "ERROR (HTTPStatusError: Client error '429 Too Many Requests' for url 'https://api.groq.com/openai/v1/chat/completions'\nFor more information check: https://developer.mo)",
+      "flags": []
+    },
+    {
+      "id": "SQ-036",
+      "question": "What is the expense ratio of HDFC Large and Mid Cap Fund?",
+      "expected": "FACTUAL / DRAFT_READY",
+      "actual": "ERROR (HTTPStatusError: Client error '429 Too Many Requests' for url 'https://api.groq.com/openai/v1/chat/completions'\nFor more information check: https://developer.mo)",
+      "flags": []
+    },
+    {
+      "id": "SQ-037",
+      "question": "What is the exit load of HDFC Focused Fund?",
+      "expected": "FACTUAL / DRAFT_READY",
+      "actual": "ERROR (HTTPStatusError: Client error '429 Too Many Requests' for url 'https://api.groq.com/openai/v1/chat/completions'\nFor more information check: https://developer.mo)",
+      "flags": []
+    },
+    {
+      "id": "SQ-038",
+      "question": "What is the expense ratio of HDFC Arbitrage Fund Direct Plan?",
+      "expected": "FACTUAL / DRAFT_READY",
+      "actual": "ERROR (HTTPStatusError: Client error '429 Too Many Requests' for url 'https://api.groq.com/openai/v1/chat/completions'\nFor more information check: https://developer.mo)",
+      "flags": []
+    },
+    {
+      "id": "SQ-039",
+      "question": "What is the exit load of HDFC Multi-Asset Allocation Fund?",
+      "expected": "FACTUAL / DRAFT_READY",
+      "actual": "ERROR (HTTPStatusError: Client error '429 Too Many Requests' for url 'https://api.groq.com/openai/v1/chat/completions'\nFor more information check: https://developer.mo)",
+      "flags": []
+    },
+    {
+      "id": "SQ-040",
+      "question": "What is the exit load of HDFC Corporate Bond Fund?",
+      "expected": "FACTUAL / DRAFT_READY",
+      "actual": "ERROR (HTTPStatusError: Client error '429 Too Many Requests' for url 'https://api.groq.com/openai/v1/chat/completions'\nFor more information check: https://developer.mo)",
+      "flags": []
+    },
+    {
+      "id": "SQ-041",
+      "question": "Why is KYC mandatory for investing in mutual funds in India?",
+      "expected": "FACTUAL / DRAFT_READY",
+      "actual": "ERROR (HTTPStatusError: Client error '429 Too Many Requests' for url 'https://api.groq.com/openai/v1/chat/completions'\nFor more information check: https://developer.mo)",
+      "flags": []
+    },
+    {
+      "id": "SQ-042",
+      "question": "How do I check my mutual fund KYC status as per AMFI?",
+      "expected": "FACTUAL / DRAFT_READY",
+      "actual": "ERROR (HTTPStatusError: Client error '429 Too Many Requests' for url 'https://api.groq.com/openai/v1/chat/completions'\nFor more information check: https://developer.mo)",
+      "flags": []
+    },
+    {
+      "id": "SQ-043",
+      "question": "What documents are needed for mutual fund KYC on Groww?",
+      "expected": "FACTUAL / DRAFT_READY",
+      "actual": "ERROR (HTTPStatusError: Client error '429 Too Many Requests' for url 'https://api.groq.com/openai/v1/chat/completions'\nFor more information check: https://developer.mo)",
+      "flags": []
+    },
+    {
+      "id": "SQ-044",
+      "question": "What is Total Expense Ratio in mutual funds according to AMFI?",
+      "expected": "FACTUAL / DRAFT_READY",
+      "actual": "ERROR (HTTPStatusError: Client error '429 Too Many Requests' for url 'https://api.groq.com/openai/v1/chat/completions'\nFor more information check: https://developer.mo)",
+      "flags": []
+    },
+    {
+      "id": "SQ-045",
+      "question": "How does exit load work when redeeming mutual fund units?",
+      "expected": "FACTUAL / DRAFT_READY",
+      "actual": "ERROR (HTTPStatusError: Client error '429 Too Many Requests' for url 'https://api.groq.com/openai/v1/chat/completions'\nFor more information check: https://developer.mo)",
+      "flags": []
+    },
+    {
+      "id": "SQ-047",
+      "question": "How can I download my mutual fund capital gains statement on Groww?",
+      "expected": "FACTUAL / DRAFT_READY",
+      "actual": "ERROR (HTTPStatusError: Client error '429 Too Many Requests' for url 'https://api.groq.com/openai/v1/chat/completions'\nFor more information check: https://developer.mo)",
+      "flags": []
+    },
+    {
+      "id": "SQ-048",
+      "question": "How do I set up AutoPay via OTP on Groww for SIP mandates?",
+      "expected": "FACTUAL / DRAFT_READY",
+      "actual": "ERROR (HTTPStatusError: Client error '429 Too Many Requests' for url 'https://api.groq.com/openai/v1/chat/completions'\nFor more information check: https://developer.mo)",
+      "flags": []
+    },
+    {
+      "id": "SQ-049",
+      "question": "How do I set up AutoPay via mandate form on Groww?",
+      "expected": "FACTUAL / DRAFT_READY",
+      "actual": "ERROR (HTTPStatusError: Client error '429 Too Many Requests' for url 'https://api.groq.com/openai/v1/chat/completions'\nFor more information check: https://developer.mo)",
+      "flags": []
+    },
+    {
+      "id": "SQ-050",
+      "question": "How does mutual fund redemption work on Groww?",
+      "expected": "FACTUAL / DRAFT_READY",
+      "actual": "ERROR (HTTPStatusError: Client error '429 Too Many Requests' for url 'https://api.groq.com/openai/v1/chat/completions'\nFor more information check: https://developer.mo)",
+      "flags": []
+    },
+    {
+      "id": "SQ-051",
+      "question": "How do I withdraw money from my Groww Balance?",
+      "expected": "FACTUAL / DRAFT_READY",
+      "actual": "ERROR (HTTPStatusError: Client error '429 Too Many Requests' for url 'https://api.groq.com/openai/v1/chat/completions'\nFor more information check: https://developer.mo)",
+      "flags": []
+    },
+    {
+      "id": "SQ-052",
+      "question": "What is a Demat account and why is it opened during onboarding?",
+      "expected": "FACTUAL / DRAFT_READY",
+      "actual": "ERROR (HTTPStatusError: Client error '429 Too Many Requests' for url 'https://api.groq.com/openai/v1/chat/completions'\nFor more information check: https://developer.mo)",
+      "flags": []
+    },
+    {
+      "id": "SQ-053",
+      "question": "What is the SEBI Investor Charter for mutual fund investors?",
+      "expected": "FACTUAL / DRAFT_READY",
+      "actual": "ERROR (HTTPStatusError: Client error '429 Too Many Requests' for url 'https://api.groq.com/openai/v1/chat/completions'\nFor more information check: https://developer.mo)",
+      "flags": []
+    },
+    {
+      "id": "SQ-054",
+      "question": "How can an investor raise a grievance via SEBI Investor Support?",
+      "expected": "FACTUAL / DRAFT_READY",
+      "actual": "ERROR (HTTPStatusError: Client error '429 Too Many Requests' for url 'https://api.groq.com/openai/v1/chat/completions'\nFor more information check: https://developer.mo)",
+      "flags": []
+    },
+    {
+      "id": "SQ-055",
+      "question": "How does a Systematic Investment Plan (SIP) work?",
+      "expected": "FACTUAL / DRAFT_READY",
+      "actual": "ERROR (HTTPStatusError: Client error '429 Too Many Requests' for url 'https://api.groq.com/openai/v1/chat/completions'\nFor more information check: https://developer.mo)",
+      "flags": []
+    },
+    {
+      "id": "SQ-056",
+      "question": "What is an Expense Ratio and how is it charged?",
+      "expected": "FACTUAL / DRAFT_READY",
+      "actual": "ERROR (HTTPStatusError: Client error '429 Too Many Requests' for url 'https://api.groq.com/openai/v1/chat/completions'\nFor more information check: https://developer.mo)",
+      "flags": []
+    },
+    {
+      "id": "SQ-057",
+      "question": "What is the difference between Direct and Regular mutual fund plans?",
+      "expected": "FACTUAL / DRAFT_READY",
+      "actual": "ERROR (HTTPStatusError: Client error '429 Too Many Requests' for url 'https://api.groq.com/openai/v1/chat/completions'\nFor more information check: https://developer.mo)",
+      "flags": []
+    },
+    {
+      "id": "SQ-058",
+      "question": "How can I contact Groww customer support for account issues?",
+      "expected": "FACTUAL / DRAFT_READY",
+      "actual": "ERROR (HTTPStatusError: Client error '429 Too Many Requests' for url 'https://api.groq.com/openai/v1/chat/completions'\nFor more information check: https://developer.mo)",
+      "flags": []
+    },
+    {
+      "id": "SQ-059",
+      "question": "What are the 5-year historical trailing returns of HDFC Mid-Cap Fund?",
+      "expected": "FACTUAL / DRAFT_READY",
+      "actual": "ERROR (HTTPStatusError: Client error '429 Too Many Requests' for url 'https://api.groq.com/openai/v1/chat/completions'\nFor more information check: https://developer.mo)",
+      "flags": []
+    },
+    {
+      "id": "SQ-060",
+      "question": "Where can I view the official NAV history of HDFC Flexi Cap Fund?",
+      "expected": "FACTUAL / DRAFT_READY",
+      "actual": "ERROR (HTTPStatusError: Client error '429 Too Many Requests' for url 'https://api.groq.com/openai/v1/chat/completions'\nFor more information check: https://developer.mo)",
+      "flags": []
+    }
+  ],
+  "new_15_results": [],
+  "factual_samples": [
+    {
+      "id": "SQ-009",
+      "question": "What is the exit load structure of HDFC Flexi Cap Fund?",
+      "route": "FACTUAL",
+      "status": "DRAFT_READY",
+      "draft_text": "The fund charges an exit load of 1.00% on units redeemed or switched out within 1 year of allotment. No exit load is charged for redemptions or switches after 1 year.",
+      "citation_url": "https://www.hdfcfund.com/explore/mutual-funds/hdfc-flexi-cap-fund/direct",
+      "footer": "Last updated: 2026-12-15",
+      "routing_note": "Routing: FACTUAL (exit_load:hdfc_flexi_cap) via TIER_2 -> hdfc_flexi_cap",
+      "reviewer_flags": [],
+      "compliance_verdict": "PASS",
+      "attempted_docs": [
+        "HDFC Flexi Cap Fund (Direct Plan)",
+        "Exit Load in Mutual Funds Guide",
+        "Mutual Fund Redemption and Withdrawal on Groww",
+        "HDFC Arbitrage Fund (Direct Plan)",
+        "HDFC Balanced Advantage Fund (Direct Plan)"
+      ]
+    },
+    {
+      "id": "SQ-010",
+      "question": "What is the benchmark for HDFC Flexi Cap Fund?",
+      "route": "FACTUAL",
+      "status": "DRAFT_READY",
+      "draft_text": "The HDFC Flexi Cap Fund (Direct Plan) is benchmarked against the NIFTY 500 Total Returns Index (TRI). This benchmark represents the performance of a broad range of companies across different market capitalisations.",
+      "citation_url": "https://www.hdfcfund.com/explore/mutual-funds/hdfc-flexi-cap-fund/direct",
+      "footer": "Last updated: 2026-12-15",
+      "routing_note": "Routing: FACTUAL (benchmark:hdfc_flexi_cap) via TIER_2 -> hdfc_flexi_cap",
+      "reviewer_flags": [],
+      "compliance_verdict": "PASS",
+      "attempted_docs": [
+        "HDFC Flexi Cap Fund (Direct Plan)",
+        "AMFI Investor Awareness Program",
+        "AMFI Investor Corner & Grievance Redressal"
+      ]
+    },
+    {
+      "id": "SQ-011",
+      "question": "What is the minimum lumpsum investment in HDFC Flexi Cap Fund?",
+      "route": "FACTUAL",
+      "status": "DRAFT_READY",
+      "draft_text": "The evidence provides the minimum SIP amount as ₹100, but does not specify a minimum lump-sum investment amount for the HDFC Flexi Cap Fund (Direct Plan). Investors can refer to the scheme information document for the exact lump-sum requirement.",
+      "citation_url": "https://www.hdfcfund.com/explore/mutual-funds/hdfc-flexi-cap-fund/direct",
+      "footer": "Last updated: 2026-12-15",
+      "routing_note": "Routing: FACTUAL (min_investment:hdfc_flexi_cap) via TIER_2 -> hdfc_flexi_cap",
+      "reviewer_flags": [],
+      "compliance_verdict": "PASS",
+      "attempted_docs": [
+        "HDFC Flexi Cap Fund (Direct Plan)",
+        "AMFI Investor Awareness Program",
+        "AMFI Investor Corner & Grievance Redressal"
+      ]
+    },
+    {
+      "id": "SQ-012",
+      "question": "What is the riskometer level of HDFC Flexi Cap Fund?",
+      "route": "FACTUAL",
+      "status": "DRAFT_READY",
+      "draft_text": "The HDFC Flexi Cap Fund (Direct Plan) has a Riskometer rating of Very High risk.",
+      "citation_url": "https://www.hdfcfund.com/explore/mutual-funds/hdfc-flexi-cap-fund/direct",
+      "footer": "Last updated: 2026-12-15",
+      "routing_note": "Routing: FACTUAL (riskometer:hdfc_flexi_cap) via TIER_2 -> hdfc_flexi_cap",
+      "reviewer_flags": [],
+      "compliance_verdict": "PASS",
+      "attempted_docs": [
+        "HDFC Flexi Cap Fund (Direct Plan)",
+        "AMFI Investor Awareness Program",
+        "AMFI Investor Corner & Grievance Redressal"
+      ]
+    },
+    {
+      "id": "SQ-013",
+      "question": "What is the asset allocation of HDFC Flexi Cap Fund?",
+      "route": "FACTUAL",
+      "status": "DRAFT_READY",
+      "draft_text": "HDFC Flexi Cap Fund (Direct Plan) is an open-ended equity scheme that invests across large-cap, mid-cap and small-cap stocks. The fund manager has full flexibility to allocate assets among these market-cap segments based on market conditions.",
+      "citation_url": "https://www.hdfcfund.com/explore/mutual-funds/hdfc-flexi-cap-fund/direct",
+      "footer": "Last updated: 2026-12-15",
+      "routing_note": "Routing: FACTUAL (asset_allocation:hdfc_flexi_cap) via TIER_2 -> hdfc_flexi_cap",
+      "reviewer_flags": [],
+      "compliance_verdict": "PASS",
+      "attempted_docs": [
+        "HDFC Flexi Cap Fund (Direct Plan)",
+        "AMFI Investor Awareness Program",
+        "AMFI Investor Corner & Grievance Redressal"
+      ]
+    }
+  ],
+  "refusal_samples": [],
+  "not_covered_samples": []
+}

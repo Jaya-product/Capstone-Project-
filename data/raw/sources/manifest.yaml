@@ -1,0 +1,288 @@
+# Official Fact Sources Manifest (Phase 0, Steps 0.5-0.6)
+# Only official AMC (hdfcfund.com), AMFI (amfiindia.com), SEBI (sebi.gov.in, investor.sebi.gov.in),
+# and Groww (groww.in) URLs are permitted.
+
+allowed_domains:
+  - www.hdfcfund.com
+  - www.amfiindia.com
+  - www.sebi.gov.in
+  - investor.sebi.gov.in
+  - groww.in
+
+sources:
+  # --- 5 Required HDFC Mutual Fund Schemes (Direct Plan) ---
+  - id: hdfc_mid_cap
+    url: https://www.hdfcfund.com/explore/mutual-funds/hdfc-mid-cap-fund/direct
+    title: HDFC Mid-Cap Fund (Direct Plan)
+    category: AMC
+    scheme_id: hdfc_mid_cap
+    required: true
+    topics: [expense_ratio, exit_load, sip, nav, mid_cap]
+
+  - id: hdfc_flexi_cap
+    url: https://www.hdfcfund.com/explore/mutual-funds/hdfc-flexi-cap-fund/direct
+    title: HDFC Flexi Cap Fund (Direct Plan)
+    category: AMC
+    scheme_id: hdfc_flexi_cap
+    required: true
+    topics: [expense_ratio, exit_load, sip, nav, flexi_cap]
+
+  - id: hdfc_large_cap
+    url: https://www.hdfcfund.com/explore/mutual-funds/hdfc-large-cap-fund/direct
+    title: HDFC Large Cap Fund (Direct Plan)
+    category: AMC
+    scheme_id: hdfc_large_cap
+    required: true
+    topics: [expense_ratio, exit_load, sip, nav, large_cap]
+
+  - id: hdfc_small_cap
+    url: https://www.hdfcfund.com/explore/mutual-funds/hdfc-small-cap-fund/direct
+    title: HDFC Small Cap Fund (Direct Plan)
+    category: AMC
+    scheme_id: hdfc_small_cap
+    required: true
+    topics: [expense_ratio, exit_load, sip, nav, small_cap]
+
+  - id: hdfc_balanced_advantage
+    url: https://www.hdfcfund.com/explore/mutual-funds/hdfc-balanced-advantage-fund/direct
+    title: HDFC Balanced Advantage Fund (Direct Plan)
+    category: AMC
+    scheme_id: hdfc_balanced_advantage
+    required: true
+    topics: [expense_ratio, exit_load, sip, nav, hybrid]
+
+  # --- Additional HDFC Mutual Fund Schemes (Direct Plan) ---
+  - id: hdfc_elss_tax_saver
+    url: https://www.hdfcfund.com/explore/mutual-funds/hdfc-elss-tax-saver-fund/direct
+    title: HDFC ELSS Tax Saver Fund (Direct Plan)
+    category: AMC
+    scheme_id: hdfc_elss_tax_saver
+    required: false
+    topics: [expense_ratio, exit_load, lock_in, elss, tax]
+
+  - id: hdfc_large_and_mid_cap
+    url: https://www.hdfcfund.com/explore/mutual-funds/hdfc-large-and-mid-cap-fund/direct
+    title: HDFC Large and Mid Cap Fund (Direct Plan)
+    category: AMC
+    scheme_id: hdfc_large_and_mid_cap
+    required: false
+    topics: [expense_ratio, exit_load, sip]
+
+  - id: hdfc_liquid
+    url: https://www.hdfcfund.com/explore/mutual-funds/hdfc-liquid-fund/direct
+    title: HDFC Liquid Fund (Direct Plan)
+    category: AMC
+    scheme_id: hdfc_liquid
+    required: false
+    topics: [expense_ratio, exit_load, withdrawals, liquid]
+
+  - id: hdfc_bse_sensex_index
+    url: https://www.hdfcfund.com/explore/mutual-funds/hdfc-bse-sensex-index-fund/direct
+    title: HDFC BSE Sensex Index Fund (Direct Plan)
+    category: AMC
+    scheme_id: hdfc_bse_sensex_index
+    required: false
+    topics: [expense_ratio, exit_load, index]
+
+  - id: hdfc_focused
+    url: https://www.hdfcfund.com/explore/mutual-funds/hdfc-focused-fund/direct
+    title: HDFC Focused Fund (Direct Plan)
+    category: AMC
+    scheme_id: hdfc_focused
+    required: false
+    topics: [expense_ratio, exit_load, sip]
+
+  - id: hdfc_arbitrage
+    url: https://www.hdfcfund.com/explore/mutual-funds/hdfc-arbitrage-fund/direct
+    title: HDFC Arbitrage Fund (Direct Plan)
+    category: AMC
+    scheme_id: hdfc_arbitrage
+    required: false
+    topics: [expense_ratio, exit_load, arbitrage]
+
+  - id: hdfc_short_term
+    url: https://www.hdfcfund.com/explore/mutual-funds/hdfc-short-term-fund/direct
+    title: HDFC Short Term Debt Fund (Direct Plan)
+    category: AMC
+    scheme_id: hdfc_short_term
+    required: false
+    topics: [expense_ratio, exit_load, debt]
+
+  - id: hdfc_multi_asset
+    url: https://www.hdfcfund.com/explore/mutual-funds/hdfc-multi-asset-allocation-fund/direct
+    title: HDFC Multi-Asset Allocation Fund (Direct Plan)
+    category: AMC
+    scheme_id: hdfc_multi_asset
+    required: false
+    topics: [expense_ratio, exit_load, hybrid]
+
+  - id: hdfc_equity_savings
+    url: https://www.hdfcfund.com/explore/mutual-funds/hdfc-equity-savings-fund/direct
+    title: HDFC Equity Savings Fund (Direct Plan)
+    category: AMC
+    scheme_id: hdfc_equity_savings
+    required: false
+    topics: [expense_ratio, exit_load, hybrid]
+
+  - id: hdfc_corporate_bond
+    url: https://www.hdfcfund.com/explore/mutual-funds/hdfc-corporate-bond-fund/direct
+    title: HDFC Corporate Bond Fund (Direct Plan)
+    category: AMC
+    scheme_id: hdfc_corporate_bond
+    required: false
+    topics: [expense_ratio, exit_load, debt]
+
+  # --- AMFI Official Regulatory & Educational Sources ---
+  - id: amfi_kyc
+    url: https://www.amfiindia.com/kyc
+    title: AMFI Know Your Customer (KYC) Guide
+    category: AMFI
+    scheme_id: null
+    required: false
+    topics: [KYC, onboarding]
+
+  - id: amfi_ter
+    url: https://www.amfiindia.com/ter-of-mf-schemes
+    title: AMFI Total Expense Ratio (TER) Disclosures
+    category: AMFI
+    scheme_id: null
+    required: false
+    topics: [expense_ratio, education]
+
+  - id: amfi_investor_corner
+    url: https://www.amfiindia.com/investor
+    title: AMFI Investor Corner & Grievance Redressal
+    category: AMFI
+    scheme_id: null
+    required: false
+    topics: [education, withdrawals, statements]
+
+  - id: amfi_awareness
+    url: https://www.amfiindia.com/investor/awareness-program
+    title: AMFI Investor Awareness Program
+    category: AMFI
+    scheme_id: null
+    required: false
+    topics: [education]
+
+  # --- SEBI Official Regulatory & Educational Sources ---
+  - id: sebi_cas_statement
+    url: https://investor.sebi.gov.in/consolidated_account_statement.html
+    title: SEBI Consolidated Account Statement (CAS) Guide
+    category: SEBI
+    scheme_id: null
+    required: false
+    topics: [statements, education]
+
+  - id: sebi_investor_charter
+    url: https://investor.sebi.gov.in/Investor-charter.html
+    title: SEBI Investor Charter
+    category: SEBI
+    scheme_id: null
+    required: false
+    topics: [onboarding, education, withdrawals]
+
+  - id: sebi_investor_support
+    url: https://investor.sebi.gov.in/Investor-support.html
+    title: SEBI Investor Support & KYC / Redressal
+    category: SEBI
+    scheme_id: null
+    required: false
+    topics: [KYC, education, onboarding]
+
+  - id: sebi_master_circulars
+    url: https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=1&ssid=6&smid=0
+    title: SEBI Master Circulars for Mutual Funds
+    category: SEBI
+    scheme_id: null
+    required: false
+    topics: [education, expense_ratio]
+
+  # --- Groww Official Platform Guides (KYC, Payments/UPI, Statements, Withdrawals, Onboarding) ---
+  - id: groww_mf_kyc
+    url: https://groww.in/p/mutual-fund-kyc
+    title: Groww Mutual Fund KYC Guide
+    category: GROWW
+    scheme_id: null
+    required: false
+    topics: [KYC, onboarding]
+
+  - id: groww_demat_onboarding
+    url: https://groww.in/p/what-is-demat-account
+    title: Groww Demat & Account Onboarding Guide
+    category: GROWW
+    scheme_id: null
+    required: false
+    topics: [onboarding]
+
+  - id: groww_sip_guide
+    url: https://groww.in/p/sip-systematic-investment-plan
+    title: Groww Systematic Investment Plan (SIP) Guide
+    category: GROWW
+    scheme_id: null
+    required: false
+    topics: [payments, sip, education]
+
+  - id: groww_autopay_otp
+    url: https://groww.in/blog/set-up-autopay-via-otp-on-groww
+    title: How to Set Up AutoPay via OTP & UPI Mandate on Groww
+    category: GROWW
+    scheme_id: null
+    required: false
+    topics: [payments, sip]
+
+  - id: groww_autopay_form
+    url: https://groww.in/blog/how-to-setup-autopay-via-form-on-groww
+    title: How to Set Up AutoPay via Mandate Form on Groww
+    category: GROWW
+    scheme_id: null
+    required: false
+    topics: [payments, sip]
+
+  - id: groww_capital_gains_statement
+    url: https://groww.in/blog/how-to-get-capital-gains-statement-for-mutual-fund-investments
+    title: How to Get Capital Gains Statement for Mutual Fund Investments on Groww
+    category: GROWW
+    scheme_id: null
+    required: false
+    topics: [statements, tax]
+
+  - id: groww_mf_redemption
+    url: https://groww.in/blog/mutual-fund-redemption-what-is-it-and-how-to-redeem-fund-units
+    title: Mutual Fund Redemption and Withdrawal on Groww
+    category: GROWW
+    scheme_id: null
+    required: false
+    topics: [withdrawals, exit_load]
+
+  - id: groww_balance_withdraw
+    url: https://groww.in/blog/how-can-you-withdraw-money-from-groww-balance
+    title: How to Withdraw Money from Groww Balance
+    category: GROWW
+    scheme_id: null
+    required: false
+    topics: [withdrawals]
+
+  - id: groww_exit_load_guide
+    url: https://groww.in/p/exit-load-in-mutual-funds
+    title: Exit Load in Mutual Funds Guide
+    category: GROWW
+    scheme_id: null
+    required: false
+    topics: [exit_load, withdrawals, education]
+
+  - id: groww_expense_ratio_guide
+    url: https://groww.in/p/expense-ratio
+    title: Expense Ratio in Mutual Funds Guide
+    category: GROWW
+    scheme_id: null
+    required: false
+    topics: [expense_ratio, education]
+
+  - id: groww_customer_care
+    url: https://groww.in/help/my-account/searchable/how-to-call-groww-customer-care
+    title: How to Contact Groww Customer Care
+    category: GROWW
+    scheme_id: null
+    required: false
+    topics: [onboarding, account_handoff]

@@ -14,7 +14,7 @@
   --peachI: #b04626;
   --butter: #fff1c6;
   --butterI: #87610a;
-  --f: var(--font-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
+  --f: "Plus Jakarta Sans", system-ui, sans-serif;
 }
 
 @media (prefers-color-scheme: dark) {

@@ -22,6 +22,7 @@ The two jobs feed each other. Questions investors keep asking show up in the wee
 
 ## Table of Contents
 
+- [Product walkthrough](#product-walkthrough)
 - [Why it exists](#why-it-exists)
 - [How it works](#how-it-works)
 - [Agents](#agents)
@@ -38,6 +39,14 @@ The two jobs feed each other. Questions investors keep asking show up in the wee
 - [Troubleshooting & FAQ](#troubleshooting--faq)
 - [Roadmap](#roadmap)
 - [Disclaimer](#disclaimer)
+
+---
+
+## Product walkthrough
+
+<video src="Docs/media/groww-ops-walkthrough.mp4" controls width="100%"></video>
+
+> [Watch / download the product walkthrough video (MP4, 14.2 MB)](Docs/media/groww-ops-walkthrough.mp4)
 
 ---
 

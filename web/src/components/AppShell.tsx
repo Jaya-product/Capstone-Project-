@@ -24,7 +24,7 @@ const MODS = [
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
-  const { user, demoMode, login, loginAsAdmin, logout } = useAuth();
+  const { user, demoMode, loading: authLoading, login, loginAsAdmin, logout } = useAuth();
   const {
     queueCount,
     approvalsCount,
@@ -276,9 +276,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             ref={avatarBtnRef}
             type="button"
             className="me"
-            aria-haspopup="true"
-            aria-expanded={menuOpen}
+            aria-haspopup={authLoading && !user ? undefined : "true"}
+            aria-expanded={authLoading && !user ? undefined : menuOpen}
+            aria-busy={authLoading && !user ? "true" : undefined}
+            disabled={authLoading && !user}
             onClick={() => {
+              if (authLoading && !user) return;
               if (!user) {
                 openSignInDialog();
               } else {
@@ -286,20 +289,30 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               }
             }}
           >
-            <span className="av">{user ? displayName[0].toUpperCase() : "?"}</span>
-            {user ? (
-              isDemoReviewer ? (
-                <span>Demo Reviewer</span>
-              ) : (
-                <>
-                  <span>{displayName}</span>{" "}
-                  <span className="mut" style={{ fontWeight: 500 }}>
-                    {user.role}
-                  </span>
-                </>
-              )
+            {authLoading && !user ? (
+              <>
+                <span className="spin" aria-hidden="true" />
+                <span className="mut">Loading…</span>
+              </>
+            ) : user ? (
+              <>
+                <span className="av">{displayName[0].toUpperCase()}</span>
+                {isDemoReviewer ? (
+                  <span>Demo Reviewer</span>
+                ) : (
+                  <>
+                    <span>{displayName}</span>{" "}
+                    <span className="mut" style={{ fontWeight: 500 }}>
+                      {user.role}
+                    </span>
+                  </>
+                )}
+              </>
             ) : (
-              <span>Sign in</span>
+              <>
+                <span className="av">?</span>
+                <span>Sign in</span>
+              </>
             )}
           </button>
         </div>

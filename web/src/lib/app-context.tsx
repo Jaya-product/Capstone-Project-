@@ -79,7 +79,7 @@ const AppContext = createContext<AppContextValue | null>(null);
 
 export function AppProvider({ children }: { children: React.ReactNode }) {
   const router = useRouter();
-  const { user } = useAuth();
+  const { user, loading: authLoading, ensureSession } = useAuth();
 
   const [queueCount, setQueueCount] = useState(0);
   const [approvalsCount, setApprovalsCount] = useState(0);
@@ -144,8 +144,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => {
+    if (authLoading || !user) return;
     void refreshCounts();
-  }, [refreshCounts]);
+  }, [authLoading, refreshCounts, user]);
 
   const hideToast = useCallback(() => {
     if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
@@ -234,7 +235,11 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         return;
       }
 
-      if (!user) {
+      let activeUser = user;
+      if (!activeUser && authLoading) {
+        activeUser = await ensureSession();
+      }
+      if (!activeUser) {
         setPendingQuestionAfterSignIn(trimmed);
         setDialog({ kind: "signin", reason: "Sign in as a reviewer or admin to ask a question." });
         return;
@@ -349,7 +354,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         });
       }
     },
-    [recordRecentId, refreshCounts, router, user],
+    [authLoading, ensureSession, recordRecentId, refreshCounts, router, user],
   );
 
   return (

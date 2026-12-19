@@ -47,7 +47,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const isAsk = pathname === "/ask";
   const isAdmin = user?.role === "admin";
   const isDemoReviewer = demoMode && Boolean(user) && !isAdmin;
-  const displayName = isDemoReviewer ? "Demo reviewer" : user?.username ?? "";
+  const displayName = isDemoReviewer ? "Demo Reviewer" : user?.username ?? "";
   const isDemoAdminDialog = demoMode && isDemoReviewer;
 
   const [menuOpen, setMenuOpen] = useState(false);
@@ -289,7 +289,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <span className="av">{user ? displayName[0].toUpperCase() : "?"}</span>
             {user ? (
               isDemoReviewer ? (
-                <span>Demo reviewer</span>
+                <span>Demo Reviewer</span>
               ) : (
                 <>
                   <span>{displayName}</span>{" "}
@@ -307,7 +307,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
       {menuOpen && user && (
         <div className="menu" ref={menuRef} role="menu">
-          <p>{isDemoReviewer ? "Demo reviewer" : `Signed in as ${user.username}, ${user.role}`}</p>
+          <p>{isDemoReviewer ? "Demo Reviewer" : `Signed in as ${user.username}, ${user.role}`}</p>
           {isAdmin ? (
             <button
               type="button"
@@ -368,7 +368,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               onClick={() => {
                 setMenuOpen(false);
                 void logout().then(() =>
-                  showToast(demoMode ? "Returned to Demo reviewer." : "Signed out."),
+                  showToast(demoMode ? "Returned to Demo Reviewer." : "Signed out."),
                 );
               }}
             >

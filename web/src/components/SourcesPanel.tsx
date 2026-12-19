@@ -9,6 +9,7 @@ import {
   SOURCE_CATEGORY_LABELS,
 } from "@/lib/helpers";
 import type { SourceCategory, SourceItem, SourcesListResponse } from "@/lib/types";
+import { IconLock } from "@/components/Icons";
 
 type CategoryFilter = "all" | SourceCategory;
 
@@ -21,9 +22,10 @@ const CATEGORY_TABS: Array<[CategoryFilter, string]> = [
 ];
 
 export function SourcesPanel() {
-  const { user } = useAuth();
+  const { user, demoMode } = useAuth();
   const { showToast, openSignInDialog } = useApp();
   const isAdmin = user?.role === "admin";
+  const isDemoReviewer = demoMode && Boolean(user) && !isAdmin;
 
   const [sources, setSources] = useState<SourceItem[]>([]);
   const [total, setTotal] = useState<number>(34);
@@ -114,7 +116,7 @@ export function SourcesPanel() {
           </p>
         </div>
 
-        {isAdmin && (
+        {isAdmin ? (
           <button
             type="button"
             className="btn soft"
@@ -129,6 +131,21 @@ export function SourcesPanel() {
               "Check all pages now"
             )}
           </button>
+        ) : (
+          isDemoReviewer && (
+            <div className="locked-control">
+              <button
+                type="button"
+                className="btn soft"
+                disabled
+                title="Admin only in this demo"
+              >
+                <IconLock />
+                Check all pages now
+              </button>
+              <span className="locked-note">Admin only in this demo</span>
+            </div>
+          )
         )}
       </div>
 

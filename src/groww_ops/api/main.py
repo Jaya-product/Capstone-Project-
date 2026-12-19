@@ -176,6 +176,7 @@ def create_app(
             "llm_mode": resolved_settings.LLM_MODE,
             "mcp_mode": resolved_settings.MCP_MODE,
             "canonical_reuse_enabled": resolved_settings.CANONICAL_REUSE_ENABLED,
+            "demo_login_enabled": resolved_settings.DEMO_LOGIN_ENABLED,
         }
 
     return app

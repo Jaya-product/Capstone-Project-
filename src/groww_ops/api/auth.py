@@ -158,3 +158,13 @@ class AuthRegistry:
         if not cred.verify(password):
             return None
         return AuthUser(username=cred.username, role=cred.role)
+
+    def authenticate_admin(self, password: str) -> AuthUser | None:
+        """Verify the admin password in constant time without requiring the username."""
+        for cred in self._users.values():
+            if cred.role is Role.ADMIN:
+                if cred.verify(password):
+                    return AuthUser(username=cred.username, role=cred.role)
+                return None
+        hashlib.pbkdf2_hmac("sha256", password.encode("utf-8"), b"groww-ops-dummy-salt", 100_000)
+        return None

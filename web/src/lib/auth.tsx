@@ -5,8 +5,10 @@ import type { AuthUser } from "@/lib/types";
 
 interface AuthContextValue {
   user: AuthUser | null;
+  demoMode: boolean;
   loading: boolean;
   login: (username: string, password: string) => Promise<AuthUser>;
+  loginAsAdmin: (password: string) => Promise<AuthUser>;
   logout: () => Promise<void>;
   refreshUser: () => Promise<void>;
 }
@@ -54,7 +56,26 @@ const AuthContext = createContext<AuthContextValue | null>(null);
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<AuthUser | null>(null);
+  const [demoMode, setDemoMode] = useState(false);
   const [loading, setLoading] = useState(true);
+
+  const demoLogin = useCallback(async (): Promise<AuthUser | null> => {
+    try {
+      const res = await apiFetch("/api/auth/demo", { method: "POST" });
+      if (!res.ok) return null;
+      const body = (await res.json().catch(() => ({}))) as {
+        access_token?: string;
+        user?: AuthUser;
+      };
+      if (!body.access_token || !body.user) return null;
+      setStoredToken(body.access_token);
+      setUser(body.user);
+      setDemoMode(true);
+      return body.user;
+    } catch {
+      return null;
+    }
+  }, []);
 
   const refreshUser = useCallback(async () => {
     try {
@@ -62,18 +83,22 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       if (res.ok) {
         const data = (await res.json()) as AuthUser;
         setUser(data);
+        setDemoMode(Boolean(data.demo_mode));
+      } else if (res.status === 401) {
+        setStoredToken(null);
+        const demoUser = await demoLogin();
+        if (!demoUser) {
+          setUser(null);
+        }
       } else {
         setUser(null);
-        if (res.status === 401) {
-          setStoredToken(null);
-        }
       }
     } catch {
       setUser(null);
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [demoLogin]);
 
   useEffect(() => {
     void refreshUser();
@@ -95,6 +120,27 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
     setStoredToken(body.access_token);
     setUser(body.user);
+    setDemoMode(Boolean(body.user.demo_mode));
+    return body.user;
+  }, []);
+
+  const loginAsAdmin = useCallback(async (password: string): Promise<AuthUser> => {
+    const res = await apiFetch("/api/auth/admin-login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ password }),
+    });
+    const body = (await res.json().catch(() => ({}))) as {
+      access_token?: string;
+      user?: AuthUser;
+      detail?: string;
+    };
+    if (!res.ok || !body.access_token || !body.user) {
+      throw new Error(body.detail || "Incorrect admin password.");
+    }
+    setStoredToken(body.access_token);
+    setUser(body.user);
+    setDemoMode(Boolean(body.user.demo_mode));
     return body.user;
   }, []);
 
@@ -103,12 +149,19 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       await apiFetch("/api/auth/logout", { method: "POST" });
     } finally {
       setStoredToken(null);
-      setUser(null);
+      if (demoMode) {
+        const demoUser = await demoLogin();
+        if (!demoUser) setUser(null);
+      } else {
+        setUser(null);
+      }
     }
-  }, []);
+  }, [demoLogin, demoMode]);
 
   return (
-    <AuthContext.Provider value={{ user, loading, login, logout, refreshUser }}>
+    <AuthContext.Provider
+      value={{ user, demoMode, loading, login, loginAsAdmin, logout, refreshUser }}
+    >
       {children}
     </AuthContext.Provider>
   );

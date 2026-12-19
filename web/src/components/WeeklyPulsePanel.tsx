@@ -22,7 +22,7 @@ import type {
   WeeklyRunMeta,
   WeeklyRunsList,
 } from "@/lib/types";
-import { IconOk } from "@/components/Icons";
+import { IconLock, IconOk } from "@/components/Icons";
 
 const RUN_STEPS = [
   "Removing personal details",
@@ -62,9 +62,10 @@ function PulseSparkline({ values }: { values: number[] }) {
 }
 
 export function WeeklyPulsePanel() {
-  const { user } = useAuth();
+  const { user, demoMode } = useAuth();
   const { openReviewsDrawer, showToast, refreshCounts, openSignInDialog } = useApp();
   const isAdmin = user?.role === "admin";
+  const isDemoReviewer = demoMode && Boolean(user) && !isAdmin;
 
   const [availableWeeks, setAvailableWeeks] = useState<string[]>(["W12"]);
   const [selectedWeek, setSelectedWeek] = useState<string>("W12");
@@ -388,7 +389,7 @@ export function WeeklyPulsePanel() {
             ))}
           </select>
 
-          {isAdmin && (
+          {isAdmin ? (
             <button
               type="button"
               className="btn soft"
@@ -403,6 +404,21 @@ export function WeeklyPulsePanel() {
                 "Run this week"
               )}
             </button>
+          ) : (
+            isDemoReviewer && (
+              <div className="locked-control">
+                <button
+                  type="button"
+                  className="btn soft"
+                  disabled
+                  title="Admin only in this demo"
+                >
+                  <IconLock />
+                  Run this week
+                </button>
+                <span className="locked-note">Admin only in this demo</span>
+              </div>
+            )
           )}
         </div>
       </div>

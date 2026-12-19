@@ -11,7 +11,7 @@ import {
   formatTraceSentence,
   minutesWaiting,
 } from "@/lib/helpers";
-import { BrandMark, IconClose, IconSearch } from "@/components/Icons";
+import { BrandMark, IconClose, IconLock, IconSearch } from "@/components/Icons";
 
 const MODS = [
   { href: "/queue", label: "Review queue", key: "queue" },
@@ -24,7 +24,7 @@ const MODS = [
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
-  const { user, login, logout } = useAuth();
+  const { user, demoMode, login, loginAsAdmin, logout } = useAuth();
   const {
     queueCount,
     approvalsCount,
@@ -46,6 +46,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const isHome = pathname === "/";
   const isAsk = pathname === "/ask";
   const isAdmin = user?.role === "admin";
+  const isDemoReviewer = demoMode && Boolean(user) && !isAdmin;
+  const displayName = isDemoReviewer ? "Demo reviewer" : user?.username ?? "";
+  const isDemoAdminDialog = demoMode && isDemoReviewer;
 
   const [menuOpen, setMenuOpen] = useState(false);
   const [miniTerm, setMiniTerm] = useState("");
@@ -164,11 +167,17 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   async function handleSignInSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (!signInUser.trim() || !signInPass) return;
+    if (isDemoAdminDialog) {
+      if (!signInPass) return;
+    } else if (!signInUser.trim() || !signInPass) {
+      return;
+    }
     setSignInBusy(true);
     setSignInErr(null);
     try {
-      const loggedIn = await login(signInUser.trim(), signInPass);
+      const loggedIn = isDemoAdminDialog
+        ? await loginAsAdmin(signInPass)
+        : await login(signInUser.trim(), signInPass);
       setSignInPass("");
       setSignInUser("");
       closeDialog();
@@ -277,14 +286,18 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               }
             }}
           >
-            <span className="av">{user ? user.username[0].toUpperCase() : "?"}</span>
+            <span className="av">{user ? displayName[0].toUpperCase() : "?"}</span>
             {user ? (
-              <>
-                <span>{user.username}</span>{" "}
-                <span className="mut" style={{ fontWeight: 500 }}>
-                  {user.role}
-                </span>
-              </>
+              isDemoReviewer ? (
+                <span>Demo reviewer</span>
+              ) : (
+                <>
+                  <span>{displayName}</span>{" "}
+                  <span className="mut" style={{ fontWeight: 500 }}>
+                    {user.role}
+                  </span>
+                </>
+              )
             ) : (
               <span>Sign in</span>
             )}
@@ -294,10 +307,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
       {menuOpen && user && (
         <div className="menu" ref={menuRef} role="menu">
-          <p>
-            Signed in as {user.username}, {user.role}
-          </p>
-          {isAdmin && (
+          <p>{isDemoReviewer ? "Demo reviewer" : `Signed in as ${user.username}, ${user.role}`}</p>
+          {isAdmin ? (
             <button
               type="button"
               onClick={() => {
@@ -309,34 +320,78 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             >
               Activity log
             </button>
+          ) : (
+            isDemoReviewer && (
+              <button
+                type="button"
+                className="menu-locked"
+                disabled
+                title="Admin only in this demo"
+              >
+                <span className="menu-locked-row">
+                  <IconLock />
+                  Activity log
+                </span>
+                <span className="menu-locked-note">Admin only in this demo</span>
+              </button>
+            )
           )}
-          <button
-            type="button"
-            onClick={() => {
-              setMenuOpen(false);
-              openSignInDialog("Enter the account credentials you want to switch to.");
-            }}
-          >
-            Switch account
-          </button>
+          {isDemoReviewer ? (
+            <button
+              type="button"
+              onClick={() => {
+                setMenuOpen(false);
+                openSignInDialog("Enter the admin password to unlock admin controls.");
+              }}
+            >
+              Sign in as admin
+            </button>
+          ) : (
+            !demoMode && (
+              <button
+                type="button"
+                onClick={() => {
+                  setMenuOpen(false);
+                  openSignInDialog("Enter the account credentials you want to switch to.");
+                }}
+              >
+                Switch account
+              </button>
+            )
+          )}
           <button type="button" onClick={cycleTheme}>
             Theme: {themePref === "system" ? "Auto" : themePref === "light" ? "Light" : "Dark"}
           </button>
-          <button
-            type="button"
-            onClick={() => {
-              setMenuOpen(false);
-              void logout().then(() => showToast("Signed out."));
-            }}
-          >
-            Sign out
-          </button>
+          {!isDemoReviewer && (
+            <button
+              type="button"
+              onClick={() => {
+                setMenuOpen(false);
+                void logout().then(() =>
+                  showToast(demoMode ? "Returned to Demo reviewer." : "Signed out."),
+                );
+              }}
+            >
+              Sign out
+            </button>
+          )}
+          {demoMode && (
+            <p className="menu-demo-note">
+              Demo mode. Nothing is sent to real Google Docs or Gmail.
+            </p>
+          )}
         </div>
       )}
 
       <ActivityTriggerBridge />
 
       <main>{children}</main>
+
+      {demoMode && (
+        <footer className="demo-footer">
+          Demo mode. Nothing is sent to real Google Docs or Gmail.
+        </footer>
+      )}
 
       {/* Right Drawer */}
       <dialog
@@ -490,7 +545,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         {dialog && dialog.kind === "signin" && (
           <form className="dlg" onSubmit={(e) => void handleSignInSubmit(e)}>
             <div className="drh">
-              <h2>{user ? "Switch account" : "Sign in"}</h2>
+              <h2>
+                {isDemoAdminDialog ? "Sign in as admin" : user ? "Switch account" : "Sign in"}
+              </h2>
               <button
                 type="button"
                 className="x"
@@ -501,23 +558,25 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               </button>
             </div>
             {dialog.reason && <p className="mut">{dialog.reason}</p>}
-            <label style={{ display: "grid", gap: 6, fontSize: 14, fontWeight: 600 }}>
-              Username
-              <input
-                type="text"
-                autoComplete="username"
-                placeholder="reviewer or admin"
-                value={signInUser}
-                onChange={(e) => setSignInUser(e.target.value)}
-                required
-              />
-            </label>
+            {!isDemoAdminDialog && (
+              <label style={{ display: "grid", gap: 6, fontSize: 14, fontWeight: 600 }}>
+                Username
+                <input
+                  type="text"
+                  autoComplete="username"
+                  placeholder="reviewer or admin"
+                  value={signInUser}
+                  onChange={(e) => setSignInUser(e.target.value)}
+                  required
+                />
+              </label>
+            )}
             <label style={{ display: "grid", gap: 6, fontSize: 14, fontWeight: 600 }}>
               Password
               <input
                 type="password"
                 autoComplete="current-password"
-                placeholder="Password"
+                placeholder={isDemoAdminDialog ? "Admin password" : "Password"}
                 value={signInPass}
                 onChange={(e) => setSignInPass(e.target.value)}
                 required
@@ -528,9 +587,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <button
                 type="submit"
                 className="btn"
-                disabled={signInBusy || !signInUser.trim() || !signInPass}
+                disabled={
+                  signInBusy ||
+                  (!isDemoAdminDialog && !signInUser.trim()) ||
+                  !signInPass
+                }
               >
-                {signInBusy ? "Signing in…" : "Sign in"}
+                {signInBusy ? "Signing in…" : isDemoAdminDialog ? "Sign in as admin" : "Sign in"}
               </button>
               <button type="button" className="btn line" onClick={closeDialog}>
                 Cancel

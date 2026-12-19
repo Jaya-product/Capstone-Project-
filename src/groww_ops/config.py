@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 from typing import Literal
 
-from pydantic import field_validator
+from pydantic import field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 # Hard architectural caps and thresholds (single source of truth)
@@ -47,6 +47,7 @@ class Settings(BaseSettings):
     MCP_MODE: Literal["dryrun", "live"] = "dryrun"
     LLM_MODE: Literal["fake", "real"] = "fake"
     CANONICAL_REUSE_ENABLED: bool = True
+    DEMO_LOGIN_ENABLED: bool = False
 
     @field_validator("MCP_MODE", mode="before")
     @classmethod
@@ -58,6 +59,12 @@ class Settings(BaseSettings):
             if normalized == "live":
                 return "live"
         return value
+
+    @model_validator(mode="after")
+    def _force_dryrun_in_demo_mode(self) -> Settings:
+        if self.DEMO_LOGIN_ENABLED:
+            self.MCP_MODE = "dryrun"
+        return self
 
     # Constants mirrored on Settings for DI convenience
     REPLY_MAX_SENTENCES: int = REPLY_MAX_SENTENCES

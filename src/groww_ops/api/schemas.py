@@ -359,11 +359,20 @@ class LoginRequest(BaseModel):
     password: str = Field(min_length=1, max_length=128)
 
 
+class AdminLoginRequest(BaseModel):
+    """Payload for POST /api/auth/admin-login."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    password: str = Field(min_length=1, max_length=128)
+
+
 class AuthUserResponse(BaseModel):
     """Authenticated user principal."""
 
     username: str
     role: Literal["reviewer", "admin"]
+    demo_mode: bool = False
 
 
 class LoginResponse(BaseModel):

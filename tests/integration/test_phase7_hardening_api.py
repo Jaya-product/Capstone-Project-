@@ -111,10 +111,12 @@ def test_unauthenticated_writes_401_and_rbac_reviewer_vs_admin_and_attribution()
     assert client.get("/api/auth/me", headers=rev_headers).json() == {
         "username": "reviewer",
         "role": "reviewer",
+        "demo_mode": False,
     }
     assert client.get("/api/auth/me", headers=adm_headers).json() == {
         "username": "admin",
         "role": "admin",
+        "demo_mode": False,
     }
 
     # 2. Reviewer CAN ingest & edit & approve queue items; edited_by comes from session

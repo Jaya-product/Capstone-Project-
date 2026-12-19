@@ -3,6 +3,7 @@ export type UserRole = "reviewer" | "admin";
 export interface AuthUser {
   username: string;
   role: UserRole;
+  demo_mode?: boolean;
 }
 
 export type QuestionRoute =
